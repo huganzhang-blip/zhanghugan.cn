@@ -62,15 +62,23 @@
   pointer-events: none;
 }
 
-.capture-routes > path {
+.capture-routes > circle {
   fill: none;
   stroke: currentColor;
   stroke-width: .45;
   stroke-dasharray: 1.5 1.4;
   stroke-linecap: round;
-  opacity: .7;
-  marker-end: url(#capture-arrow);
+  opacity: .55;
   animation: captureFlow 3s linear infinite;
+}
+
+.capture-routes > path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: .65;
+  stroke-linecap: round;
+  opacity: .85;
+  marker-end: url(#capture-arrow);
 }
 
 .pulse-two { animation-delay: 1.2s; }
@@ -98,26 +106,30 @@
   filter: drop-shadow(0 4px 5px rgba(0,0,0,.22));
 }
 
+.orbiting-fleet {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  transform-origin: center;
+  animation: orbitClockwise 18s linear infinite;
+}
+
 .radar-usv {
   position: absolute;
-  z-index: 5;
   width: 34px;
   height: 58px;
   filter: drop-shadow(0 6px 7px rgba(0,89,103,.2));
-  animation: captureApproach 5s ease-out both;
 }
 
-.boat-one { left: 18%; top: 20%; --heading: 135deg; --dx: 16px; --dy: 16px; animation-delay: .1s; }
-.boat-two { right: 17%; top: 18%; --heading: -135deg; --dx: -16px; --dy: 16px; animation-delay: .25s; }
-.boat-three { left: 21%; bottom: 15%; --heading: 45deg; --dx: 16px; --dy: -16px; animation-delay: .4s; }
-.boat-four { right: 19%; bottom: 17%; --heading: -45deg; --dx: -16px; --dy: -16px; animation-delay: .55s; }
+.boat-one { left: 24%; top: 24%; transform: translate(-50%,-50%) rotate(45deg); }
+.boat-two { left: 76%; top: 24%; transform: translate(-50%,-50%) rotate(135deg); }
+.boat-three { left: 24%; top: 76%; transform: translate(-50%,-50%) rotate(-45deg); }
+.boat-four { left: 76%; top: 76%; transform: translate(-50%,-50%) rotate(-135deg); }
 
 @keyframes radarSweep { to { transform: rotate(360deg); } }
 @keyframes captureFlow { to { stroke-dashoffset: -5.8; } }
-@keyframes captureApproach {
-  from { transform: translate(0, 0) rotate(var(--heading)); }
-  to { transform: translate(var(--dx), var(--dy)) rotate(var(--heading)); }
-}
+@keyframes orbitClockwise { to { transform: rotate(360deg); } }
 @keyframes radarPulse {
   0% { opacity: .75; transform: translate(-50%,-50%) scale(.5); }
   82%,100% { opacity: 0; transform: translate(-50%,-50%) scale(5.25); }
@@ -132,7 +144,6 @@
 @media (prefers-reduced-motion:reduce) {
   .radar-sweep,
   .radar-pulse,
-  .capture-routes > path,
-  .radar-usv { animation: none; }
-  .radar-usv { transform: translate(var(--dx), var(--dy)) rotate(var(--heading)); }
+  .capture-routes > circle,
+  .orbiting-fleet { animation: none; }
 }
